@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Smart Task Manager</string>
+
+    <string name="settings">Настройки</string>
+    <string name="appearance" >Внешний вид</string>
+    <string name="dark_theme">Тёмная тема</string>
+    <string name="dark_theme_subtitle">Включить тёмную тему</string>
+
+    <string name="notifications">Уведомления</string>
+    <string name="task_notifications">Уведомления о задачах</string>
+    <string name="vibration">Вибрация</string>
+
+    <string name="preferences">Предпочтения</string>
+    <string name="language">Язык</string>
+    <string name="about">О приложении</string>
+    <string name="app_version">Версия 1.0</string>
+
+    <string name="select_language">Выберите язык</string>
+    <string name="cancel">Отмена</string>
+</resources>
