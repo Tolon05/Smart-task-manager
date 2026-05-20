@@ -33,14 +33,21 @@ fun HomeScreen(
     var selectedFilter by remember { mutableStateOf(TaskFilter.ALL) }
     var selectedCategoryId by remember { mutableStateOf<Int?>(null) }
 
-    val filteredTasks = remember(state.tasks, searchQuery, selectedFilter, selectedCategoryId) {
+    val filteredTasks = remember(
+        state.tasks,
+        searchQuery,
+        selectedFilter,
+        selectedCategoryId
+    ) {
         state.tasks
             .filter { task ->
                 task.title.contains(searchQuery, ignoreCase = true) ||
                         (task.description?.contains(searchQuery, ignoreCase = true) ?: false)
             }
             .filter { task ->
+
                 val today = LocalDate.now()
+
                 val isDoneToday = when (task.repeatType) {
                     RepeatType.NONE -> task.isCompleted
                     RepeatType.DAILY -> task.lastCompletedDate == today
@@ -48,9 +55,13 @@ fun HomeScreen(
                 }
 
                 when (selectedFilter) {
+
                     TaskFilter.ALL -> true
+
                     else -> {
+
                         if (isDoneToday) return@filter false
+
                         when (selectedFilter) {
                             TaskFilter.TODAY -> task.isToday()
                             TaskFilter.WEEK -> task.isThisWeek()
@@ -65,6 +76,24 @@ fun HomeScreen(
             .filter { task ->
                 selectedCategoryId == null || task.category == selectedCategoryId
             }
+
+            // ================= SORT =================
+
+            .sortedWith(
+                compareBy<Task> {
+
+                    when (it.priority) {
+                        Priority.HIGH -> 0
+                        Priority.MEDIUM -> 1
+                        Priority.LOW -> 2
+                    }
+
+                }.thenBy {
+
+                    it.deadline
+
+                }
+            )
     }
 
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
